@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}My bookings · Movie Magic{% endblock %}
+{% block content %}
+<section class="container section-space">
+  <p class="eyebrow text-coral">YOUR MOVIE NIGHTS</p><h1 class="section-title mb-4">My bookings</h1>
+  {% if bookings %}
+  <div class="history-list">
+    {% for booking in bookings %}
+    <article class="history-card">
+      <div class="history-symbol">✦</div>
+      <div class="history-main"><h2>{{ booking.movie_title }}</h2><p>{{ booking.show_date }} <span aria-hidden="true">·</span> Seats {{ booking.seats|join(', ') }}</p><small>Ref: {{ booking.booking_id }}</small></div>
+      <div class="history-total"><strong>${{ '%.2f'|format(booking.total) }}</strong><a href="{{ url_for('booking_confirmation', booking_id=booking.booking_id) }}">View ticket</a></div>
+    </article>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="empty-state"><h3>No bookings yet</h3><p>Pick a movie and we'll save your tickets here.</p><a href="{{ url_for('home') }}" class="btn btn-coral">Browse movies</a></div>
+  {% endif %}
+</section>
+{% endblock %}

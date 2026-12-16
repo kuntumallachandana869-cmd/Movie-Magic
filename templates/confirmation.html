@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Booking confirmed · Movie Magic{% endblock %}
+{% block content %}
+<section class="container section-space confirmation-wrap">
+  <div class="confirmation-card">
+    <div class="success-icon" aria-hidden="true">✓</div>
+    <p class="eyebrow text-coral">YOU'RE ALL SET</p><h1>Booking confirmed!</h1>
+    <p class="muted">Your movie night is on the calendar.</p>
+    <div class="ticket-details">
+      <div><span>Movie</span><strong>{{ booking.movie_title }}</strong></div>
+      <div><span>Date</span><strong>{{ booking.show_date }}</strong></div>
+      <div><span>Seats</span><strong>{{ booking.seats|join(', ') }}</strong></div>
+      <div><span>Total</span><strong>${{ '%.2f'|format(booking.total) }}</strong></div>
+      <div><span>Booking reference</span><strong>{{ booking.booking_id }}</strong></div>
+    </div>
+    <a class="btn btn-coral w-100 mt-4" href="{{ url_for('booking_history') }}">View my bookings</a>
+    <a class="d-block text-center mt-3" href="{{ url_for('home') }}">Back to movies</a>
+  </div>
+</section>
+{% endblock %}

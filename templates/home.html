@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Movies · Movie Magic{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="container hero-content">
+    <p class="eyebrow">THE BIG SCREEN, YOUR WAY</p>
+    <h1>Make it a<br><span>movie night.</span></h1>
+    <p class="hero-copy">Find your next favorite film and save the best seats in the house.</p>
+    <form class="search-form" method="get" action="{{ url_for('home') }}">
+      <label class="visually-hidden" for="movie-search">Search movies</label>
+      <input id="movie-search" name="q" value="{{ query }}" placeholder="Search movies or genres..." class="form-control">
+      <button class="btn btn-coral" type="submit">Search</button>
+    </form>
+  </div>
+</section>
+<section class="container section-space">
+  <div class="d-flex justify-content-between align-items-end mb-4">
+    <div><p class="eyebrow text-coral mb-1">NOW SHOWING</p><h2 class="section-title">{% if query %}Search results{% else %}Pick your picture{% endif %}</h2></div>
+    {% if query %}<a href="{{ url_for('home') }}" class="text-decoration-none">Clear search</a>{% endif %}
+  </div>
+  {% if movies %}
+    <div class="row g-4">
+      {% for movie in movies %}
+      <div class="col-sm-6 col-lg-3">
+        <article class="movie-card h-100">
+          <a href="{{ url_for('movie_detail', movie_id=movie.id) }}" class="poster poster-{{ movie.color }}" aria-label="View {{ movie.title }}">
+            <span class="poster-mark">✦</span><span class="poster-title">{{ movie.title }}</span><span class="poster-genre">{{ movie.genre }}</span>
+          </a>
+          <div class="movie-card-body">
+            <div class="d-flex justify-content-between gap-2"><h3>{{ movie.title }}</h3><span class="rating">{{ movie.rating }}</span></div>
+            <p>{{ movie.genre }} <span aria-hidden="true">·</span> {{ movie.duration }}</p>
+            <a class="btn btn-outline-dark w-100" href="{{ url_for('movie_detail', movie_id=movie.id) }}">View movie</a>
+          </div>
+        </article>
+      </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state"><h3>No movies found</h3><p>Try a different title or genre.</p><a href="{{ url_for('home') }}" class="btn btn-dark">Browse all movies</a></div>
+  {% endif %}
+</section>
+{% endblock %}

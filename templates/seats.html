@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Choose seats · {{ movie.title }}{% endblock %}
+{% block content %}
+<section class="container section-space">
+  <div class="booking-heading"><p class="eyebrow text-coral">YOUR MOVIE NIGHT</p><h1>Choose your seats</h1><p>{{ movie.title }} <span aria-hidden="true">·</span> {{ show_date }} <span aria-hidden="true">·</span> ${{ '%.2f'|format(movie.price) }} per ticket</p></div>
+  <form method="post" id="seat-form">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+    <input type="hidden" name="show_date" value="{{ show_date }}">
+    <div class="seat-stage">SCREEN</div>
+    <div class="seat-grid" role="group" aria-label="Available seats">
+      {% for seat in seats %}
+      <label class="seat-option {% if seat in booked %}is-booked{% endif %}">
+        <input type="checkbox" name="seats" value="{{ seat }}" {% if seat in booked %}disabled{% endif %}>
+        <span>{{ seat }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <div class="seat-legend"><span><i class="legend-seat available"></i> Available</span><span><i class="legend-seat selected"></i> Selected</span><span><i class="legend-seat booked"></i> Booked</span></div>
+    <div class="booking-submit"><p><span id="seat-count">0</span> seats <span aria-hidden="true">·</span> Total <strong id="seat-total" data-price="{{ movie.price }}">$0.00</strong></p><button class="btn btn-coral" type="submit">Confirm booking</button></div>
+  </form>
+</section>
+{% endblock %}

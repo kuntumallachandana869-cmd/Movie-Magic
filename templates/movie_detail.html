@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} · Movie Magic{% endblock %}
+{% block content %}
+<section class="container section-space detail-layout">
+  <div class="poster detail-poster poster-{{ movie.color }}"><span class="poster-mark">✦</span><span class="poster-title">{{ movie.title }}</span><span class="poster-genre">{{ movie.genre }}</span></div>
+  <div class="detail-copy">
+    <p class="eyebrow text-coral">NOW SHOWING</p><h1>{{ movie.title }}</h1>
+    <div class="movie-meta"><span class="rating">{{ movie.rating }}</span><span>{{ movie.genre }}</span><span>{{ movie.duration }}</span></div>
+    <p class="detail-summary">{{ movie.summary }}</p>
+    <p class="price-line">Tickets from <strong>${{ '%.2f'|format(movie.price) }}</strong></p>
+    <form method="get" action="{{ url_for('seat_selection', movie_id=movie.id) }}" class="show-date-form">
+      <label class="form-label" for="show_date">Choose a show date</label>
+      <input class="form-control" id="show_date" name="show_date" type="date" min="{{ today }}" value="{{ today }}" required>
+      <button class="btn btn-coral mt-3" type="submit">Choose seats</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Log in' }} · Movie Magic{% endblock %}
+{% block content %}
+<section class="auth-wrap container">
+  <div class="auth-card">
+    <p class="eyebrow text-coral">{{ 'JOIN THE CLUB' if mode == 'register' else 'WELCOME BACK' }}</p>
+    <h1>{{ 'Create your account' if mode == 'register' else 'Log in to Movie Magic' }}</h1>
+    <p class="muted">{{ 'Keep your tickets and movie nights together.' if mode == 'register' else 'Your next movie night is waiting.' }}</p>
+    <form method="post" novalidate>
+      <input type="hidden" name="_csrf_token" value="{{ csrf_token }}">
+      {% if mode == 'register' %}
+      <div class="mb-3"><label class="form-label" for="name">Name</label><input class="form-control" id="name" name="name" maxlength="100" required autocomplete="name" value="{{ request.form.get('name', '') }}"></div>
+      {% endif %}
+      <div class="mb-3"><label class="form-label" for="email">Email</label><input class="form-control" id="email" name="email" type="email" required autocomplete="email" value="{{ request.form.get('email', '') }}"></div>
+      <div class="mb-4"><label class="form-label" for="password">Password</label><input class="form-control" id="password" name="password" type="password" required autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}" {% if mode == 'register' %}minlength="8"{% endif %}></div>
+      <button class="btn btn-coral w-100" type="submit">{{ 'Create account' if mode == 'register' else 'Log in' }}</button>
+    </form>
+    <p class="auth-switch">{% if mode == 'register' %}Already registered? <a href="{{ url_for('login') }}">Log in</a>{% else %}New to Movie Magic? <a href="{{ url_for('register') }}">Create an account</a>{% endif %}</p>
+  </div>
+</section>
+{% endblock %}
